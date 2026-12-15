@@ -7,6 +7,8 @@ No secrets: the API key comes from SUBQ_API_KEY. Without a key it runs
 in dry-run mode and prints the exact requests it would send.
 """
 import json, os, sys, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from memory import Memory
 
 API = os.environ.get("SUBQ_BASE_URL", "https://api.subq.ai/v1")
 MODEL = os.environ.get("SUBQ_MODEL", "subq-savant-latest")
@@ -43,10 +45,13 @@ def chat(messages):
 def main(task):
     # The whole point: one context that keeps growing. With a 4M-token
     # window, a multi-day session never needs summarization.
+    memory = Memory(os.environ.get("DNLEBSA_MEMORY_DIR", "memory"))
+    notes = memory.load()
     messages = [
         {"role": "system", "content":
          "You are dnlebsa, a personal agent. Work the task, remember "
-         "decisions with the remember tool, finish with report."},
+         "decisions with the remember tool, finish with report."
+         + (f"\n\nYour durable notes:\n{notes}" if notes else "")},
         {"role": "user", "content": task},
     ]
     for step in range(20):
@@ -63,9 +68,10 @@ def main(task):
             if name == "report":
                 print("\nREPORT:", args["summary"])
                 return
+            result = memory.remember(args["note"]) if name == "remember" else "ok"
             messages.append({"role": "tool",
                              "tool_call_id": call["id"],
-                             "content": "saved"})
+                             "content": result})
 
 if __name__ == "__main__":
     main(" ".join(sys.argv[1:]) or
