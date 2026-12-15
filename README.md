@@ -37,6 +37,10 @@ Telegram (phone) ──► Hermes agent (4GB VPS, 24/7)
 
 See [`examples/config.example.yaml`](examples/config.example.yaml). No keys are included; the API key is supplied through an environment variable.
 
+## Current state
+
+See [`docs/status.md`](docs/status.md) for a snapshot of the running system as of December 15, 2026.
+
 ## Cost notes
 
 See [`docs/cost.md`](docs/cost.md) for the usage math behind leaving the agent on all day.
