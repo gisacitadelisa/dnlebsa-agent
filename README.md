@@ -33,6 +33,10 @@ Telegram (phone) ──► Hermes agent (4GB VPS, 24/7)
 - Long document and code work where the full history matters
 - Follow-ups across days: the agent remembers what was decided and why
 
+## Demo harness
+
+[`harness/agent.py`](harness/agent.py) is a minimal runnable version of the workflow — one growing context, tool calls, memory notes, final report. See [`harness/README.md`](harness/README.md). Dry-run needs no key; live mode reads `SUBQ_API_KEY` from the environment.
+
 ## Example configuration
 
 See [`examples/config.example.yaml`](examples/config.example.yaml). No keys are included; the API key is supplied through an environment variable.
