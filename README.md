@@ -12,6 +12,17 @@ This is not a demo built for a hackathon weekend. It is a working agent used eve
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    U[User on Telegram] -->|task| H[Hermes agent<br/>4GB VPS, 24/7]
+    H -->|primary model| S[SubQ Savant<br/>subq-savant-latest<br/>4M-token context]
+    H --> M[(Memory notes)]
+    H --> J[Scheduled checks]
+    J -->|report on change| U
+    H -->|report with evidence| U
+```
+
+
 ```
 Telegram (phone) ──► Hermes agent (4GB VPS, 24/7)
                           │
@@ -58,3 +69,22 @@ See [`docs/cost.md`](docs/cost.md) for the usage math behind leaving the agent o
 Built for the SubQ Contextmaxxing Competition, Best Agent Workflow category.
 X post: https://x.com/Mencarialasan3/status/2132656375767683092
 #BuiltWithSavant
+
+## FAQ
+
+**Why does a 4M-token context matter for an agent?**
+Always-on agents fail by forgetting: instructions, tool results and
+decisions fall out of a small window and get summarized away. With
+4M tokens, a multi-day session simply stays in view.
+
+**What does it cost to leave running?**
+At $0.10 per 1M input tokens, observed usage of 14.6M tokens cost
+about $0.28. The bill is cents, not dollars per task.
+
+**Is it safe?**
+The Telegram gateway answers exactly one authorized user. API keys
+live in environment variables, never in this repo.
+
+**Can I run the demo without a key?**
+Yes. `python3 harness/agent.py` runs in dry-run mode and prints the
+exact requests it would send.
