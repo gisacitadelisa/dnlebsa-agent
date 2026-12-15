@@ -1,0 +1,21 @@
+# Example configuration — no secrets included.
+# The SubQ API key is read from the SUBQ_API_KEY environment variable.
+
+model:
+  provider: subq
+  name: subq-savant-latest
+  base_url: https://api.subq.ai/v1   # OpenAI-compatible endpoint
+  api_key_env: SUBQ_API_KEY
+  context_window: 4000000
+
+agent:
+  name: dnlebsa
+  interface: telegram
+  authorized_users: []        # fill with your own Telegram user id
+  memory_dir: ./memory        # durable notes, read at session start
+  scheduled_jobs: true        # background checks that report on change
+
+runtime:
+  host: small VPS (4GB RAM)
+  uptime: 24/7
+  restart_policy: supervisor keeps the gateway alive
