@@ -41,6 +41,10 @@ Telegram (phone) ──► Hermes agent (4GB VPS, 24/7)
 
 See [`examples/config.example.yaml`](examples/config.example.yaml). No keys are included; the API key is supplied through an environment variable.
 
+## Tutorial
+
+[`docs/tutorial-hermes-subq.md`](docs/tutorial-hermes-subq.md) walks through setting up a Hermes agent on SubQ Savant, step by step.
+
 ## Current state
 
 See [`docs/status.md`](docs/status.md) for a snapshot of the running system as of December 15, 2026.
