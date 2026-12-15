@@ -19,3 +19,10 @@ The design point is the context: with Savant's 4M-token window the
 message list simply keeps growing across steps and days. There is
 no summarization step, no context-reset ritual — the failure mode
 that breaks most always-on agents is designed out.
+
+## Pieces
+
+- `agent.py` — the loop: growing context, tool calls, final report
+- `memory.py` — durable markdown notes, loaded whole at session start
+- `schedule.py` — background checks that report only on change
+- `../examples/demo-transcript.md` — an illustrative multi-day session
